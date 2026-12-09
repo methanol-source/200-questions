@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="199/200 为什么实力相当，结局却天差地别">
+<defs><linearGradient id="sky" x2="0.9" y2="1"><stop stop-color="#091c31"/><stop offset=".62" stop-color="#294b63"/><stop offset="1" stop-color="#f7be7d"/></linearGradient><linearGradient id="left" x2="0" y2="1"><stop stop-color="#446074"/><stop offset="1" stop-color="#0d2531"/></linearGradient><linearGradient id="right" x2="0" y2="1"><stop stop-color="#f2b878"/><stop offset="1" stop-color="#554133"/></linearGradient></defs>
+<rect width="1200" height="1200" fill="url(#sky)"/>
+<circle cx="1025" cy="750" r="184" fill="#ffd99b" opacity=".33"/>
+<path d="M0 835 Q260 750 600 845 Q930 745 1200 805 V1200 H0" fill="#213d36"/>
+<path d="M570 1200 Q490 1015 370 895 L545 850 615 965 675 850 820 890 Q675 1025 640 1200" fill="#dfc29e"/>
+<path d="M598 1200 Q550 1040 463 904 L530 883 Q627 1020 627 1200" fill="#a2a0a0" opacity=".55"/>
+<g fill="#162e38" opacity=".78"><rect x="50" y="705" width="65" height="130"/><rect x="125" y="730" width="45" height="110"/><rect x="185" y="692" width="62" height="160"/><rect x="259" y="748" width="78" height="100"/><rect x="349" y="714" width="45" height="138"/></g>
+<g fill="#3f3d3b"><rect x="802" y="706" width="45" height="130"/><rect x="853" y="678" width="56" height="168"/><rect x="921" y="735" width="75" height="118"/><rect x="1008" y="655" width="50" height="193"/><rect x="1071" y="716" width="65" height="142"/></g>
+<g stroke="#ffd08b" opacity=".65"><path d="M870 745h24m20 17h22m89-23h20m45 13h29" stroke-width="5"/></g>
+<path d="M594 940V728" stroke="#322a20" stroke-width="22"/>
+<path d="M592 756l-240 -42v-75l240 34z" fill="#ceb48b" stroke="#3c2c24" stroke-width="5"/>
+<path d="M592 756l245 -40v-75l-245 34z" fill="#e1bc8a" stroke="#3c2c24" stroke-width="5"/>
+<text x="478" y="705" fill="#34251d" font-size="36" text-anchor="middle" font-family="serif">平行世界 A</text><text x="706" y="705" fill="#34251d" font-size="36" text-anchor="middle" font-family="serif">平行世界 B</text>
+<g fill="#101d25"><circle cx="605" cy="925" r="50"/><path d="M525 1200v-145q0-89 80-89t80 89v145" /></g><rect x="567" y="1010" width="77" height="132" rx="23" fill="#23313a" stroke="#67737b" stroke-width="7"/>
+<rect x="44" y="42" width="1112" height="380" rx="6" fill="#0b1c2b" opacity=".87"/>
+<text x="75" y="115" font-family="serif" font-size="49" font-weight="bold" fill="#f6ead5">200件不该想当然的事</text>
+<text x="1080" y="115" text-anchor="end" font-family="Georgia,serif" font-size="60" fill="#ecc697">199/200</text>
+<text x="74" y="252" font-family="serif" font-size="76" font-weight="bold" fill="#fff5de">为什么实力相当，</text>
+<text x="74" y="353" font-family="serif" font-size="80" font-weight="bold" fill="#f5c985">结局却天差地别？</text>
+<rect x="73" y="382" width="620" height="4" fill="#bc6b48"/>
+<text x="70" y="1156" font-family="serif" font-size="29" fill="#fff0d2">要么清醒，要么睡着。</text>
+</svg>
