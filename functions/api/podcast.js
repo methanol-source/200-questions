@@ -23,7 +23,8 @@ function parse(xml){
 export async function onRequestGet({request,waitUntil}){
  const key=new Request(new URL('/api/podcast',request.url).href)
  const cache=caches.default,old=await cache.match(key)
- if(old&&Date.now()-Number(old.headers.get('x-fetched'))<600000)return old
+ const ttl=new URL(request.url).searchParams.get('poster')==='1'?60000:600000
+ if(old&&Date.now()-Number(old.headers.get('x-fetched'))<ttl)return old
  try{
   const r=await fetch(feed,{headers:{Accept:'application/rss+xml, application/xml, */*'},signal:AbortSignal.timeout(9000)})
   if(!r.ok)throw Error('rss')

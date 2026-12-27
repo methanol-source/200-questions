@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>朋友圈海报 · 200件不该想当然的事</title>
+<style>
+*{box-sizing:border-box}body{background:#f4efe4;color:#27221e;margin:0;font:16px/1.6 system-ui,sans-serif}main{max-width:1020px;padding:28px;margin:auto;display:grid;grid-template-columns:4fr 5fr;gap:48px}section{padding-top:16px;min-width:0}a,h1,b{color:#a63020}h1{font:700 36px/1.3 serif;margin:28px 0 18px}button,select{border-radius:8px;font:inherit;border:1px solid #d9cdbb;cursor:pointer;padding:10px;background:#fffaf2;color:inherit}button:hover,button[aria-pressed=true]{border-color:#a63020;color:#a63020}button[aria-pressed=true]{background:#f7e3d9}nav,div{display:flex;gap:6px}button{flex:1}button:disabled{opacity:.5}select{width:100%;margin:10px 0}#save{background:#a63020;color:white;border-color:transparent}p,small{color:#6c6054;font-size:14px}#preview{width:100%;display:block;box-shadow:0 8px 30px #37231525;min-width:0;aspect-ratio:2/3}#refresh{padding:0;background:none;border:0;color:#a63020;font-size:14px}#note{margin:14px 0}#hint{display:block;margin:12px 0}a{ text-underline-offset:4px }[hidden]{display:none!important}
+@media(max-width:730px){main{display:block;padding:14px}section{padding:0}h1{font-size:25px;margin:10px 0}#preview{max-width:460px;margin:12px auto}button{font-size:15px;padding:9px 5px}#note{margin:8px 0}#hint{margin:8px 0}}
+</style></head><body><main><section><a href="/">← 200件不该想当然的事</a><h1>朋友圈海报</h1>
+<nav><button data-type="recent">最近三期</button><button data-type="cloud">主题词云</button><button data-type="one">单期推荐</button></nav>
+<select aria-label="选择节目" id="pick" hidden></select>
+<p id="note"><span id="status" role="status">正在读取节目…</span>　<button id="refresh">刷新节目</button></p>
+<div><button id="save" disabled>保存高清海报</button><button id="share" hidden>分享图片</button></div>
+<small id="hint">可长按图片保存到相册。二维码直达节目官网。</small></section><img id="preview" alt="200件不该想当然的事 · 朋友圈海报"></main>
+<script>
+const $=id=>document.getElementById(id),c=document.createElement('canvas'),g=c.getContext('2d'),bird=new Image(),qr=["0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000111111100001001001011011111110000", "0000100000100000011110110010000010000", "0000101110101101100110110010111010000", "0000101110101011111011100010111010000", "0000101110100100101100111010111010000", "0000100000100100111110000010000010000", "0000111111101010101010101011111110000", "0000000000000100001001111000000000000", "0000000110110010101000010000011000000", "0000110000000111011011100001100100000", "0000001100111000001111111111111000000", "0000100011001100101111011000100010000", "0000101001101011010010100110000100000", "0000011001001010101011101010101010000", "0000100111110000101010110001010010000", "0000101011011111101011011100111000000", "0000110011101010100010001000010000000", "0000101100010110111111000100100000000", "0000111010101001000100110001010010000", "0000110010001010100100100111001100000", "0000110101110110001101001111101010000", "0000000000001010110100111000111000000", "0000111111101100000100011010101000000", "0000100000100110010110001000110000000", "0000101110101001010010111111100000000", "0000101110101011000011100001011100000", "0000101110100010100010101101111110000", "0000100000100111000111100010101010000", "0000111111100111101101001101100000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000"],seed=[{"id": 195, "title": "195/200｜邻居中了彩票，为什么我却破产了？", "duration": "30:22"}, {"id": 196, "title": "196/200｜星座、教育局和一场提前到来的流感", "duration": "28:52"}, {"id": 197, "title": "197/200｜为什么更早发现癌症，不一定能让人活得更久？", "duration": "24:23"}, {"id": 198, "title": "198/200｜为什么路越修越宽，城市还是堵车？", "duration": "20:18"}, {"id": 199, "title": "199/200｜为什么实力相当，结局却天差地别？", "duration": "29:05"}, {"id": 200, "title": "200/200｜钱为什么有时会起反作用？", "duration": "21:12"}]
+c.width=1200;c.height=1800;bird.src='./bird.webp'
+let items=seed,kind='recent',words={},version=0,file
+const red='#aa301e',ink='#26231f',muted='#645c51',paper='#f5eee1',serif='"Noto Serif CJK SC","Songti SC","STSong",serif',latin='Georgia,"Times New Roman",serif',sans='"Noto Sans CJK SC","PingFang SC",sans-serif'
+function font(size,f,w){g.font=w+' '+size+'px '+f}
+function txt(s,x,y,size,color=ink,f=serif,w=700,max=1050,align='left'){
+ font(size,f,w);g.fillStyle=color;g.textAlign=align;g.fillText(s,x,y,max)
+}
+function line(y,x=76,r=1124,color='#bdb3a4',h=2){g.fillStyle=color;g.fillRect(x,y,r-x,h)}
+function title(x){return x.title.replace(/^\s*\d+\s*[/／]\s*200[｜|：:\s-]*/,'').trim()}
+function headline(s,x,y,width,size,limit){
+ let lines=[]
+ for(;size>=25;size-=2){
+ font(size,serif,700);lines=['']
+ for(let ch of s){let k=lines.length-1;if(g.measureText(lines[k]+ch).width>width&&!/[？！，。、：」”]/.test(ch))lines.push(ch);else lines[k]+=ch}
+ if(lines.length<=limit)break
+ }
+ if(lines.length>limit){lines=lines.slice(0,limit);lines[limit-1]=lines[limit-1].slice(0,-1)+'…'}
+ if(lines.length===2){
+  const chars=[...s],opts=[]
+  for(let i=1;i<chars.length;i++){
+   const left=chars.slice(0,i).join(''),right=chars.slice(i).join('')
+   if(/^[，。？！、：]/.test(right)||Math.max(g.measureText(left).width,g.measureText(right).width)>width*1.07)continue
+   opts.push({left,right,score:Math.abs(chars.length-2*i)-(/[，。？！：]$/.test(left)?6:0)})
+  }
+  if(opts.length){let t=opts.sort((a,b)=>a.score-b.score)[0];lines=[t.left,t.right]}
+ }
+ lines.forEach((l,i)=>txt(l,x,y+(i-(lines.length-1)/2)*size*1.27,size,ink,serif,700,width))
+}
+function cloud(){
+ let rank=new Map()
+ for(const item of items.slice(0,24)){
+ let tags=words[item.id]||[]
+ if(!tags.length&&Intl.Segmenter)tags=[...new Intl.Segmenter('zh',{granularity:'word'}).segment(title(item))].map(o=>o.segment).filter(t=>t.length>=2&&!/为什么|什么|怎么|还是|如果|一个|不是|我们|可以|不一定|自己|到底/.test(t))
+ if(!tags.length)tags=[title(item).slice(0,7)]
+ tags.slice(0,6).forEach((t,i)=>rank.set(t,(rank.get(t)||0)+7-i))
+ }
+ let list=[...rank].sort((a,b)=>b[1]-a[1]).map(z=>z[0]).slice(0,36),rects=[]
+ list.forEach((t,i)=>{
+ let size=Math.max(32,94-10*Math.sqrt(i)-i)
+ font(size,serif,700)
+ let w=g.measureText(t).width+28,h=size+18
+ for(let j=0;j<2800;j++){
+ let a=j*.31,dx=12*Math.sqrt(j)*Math.cos(a),dy=7*Math.sqrt(j)*Math.sin(a),x=600+dx,y=1060+dy
+ if(Math.abs(dx)+w/2>528||Math.abs(dy)+h/2>265||rects.some(r=>Math.abs(x-r.x)<(w+r.w)/2&&Math.abs(y-r.y)<(h+r.h)/2))continue
+ rects.push({x,y,w,h});txt(t,x,y+size*.36,size,[red,ink,'#44615b',ink,'#88613f'][i%5],serif,700,1020,'center');break
+ }
+ })
+}
+function draw(){
+ let n=++version,x=items.find(i=>i.id===+$('pick').value)||items[0]
+ g.fillStyle=paper;g.fillRect(0,0,1200,1800)
+ line(0,0,1200,red,18)
+ txt('反常识知识播客',76,91,34,red,sans,700)
+ txt('讲故事的鸟叔',1124,91,34,ink,sans,500,450,'right')
+ line(125,76,1124,ink,3)
+ if(bird.naturalWidth)g.drawImage(bird,546,143,636,424)
+ txt('200',57,492,360,red,latin,700,505)
+ txt('件不该想当然的事',69,671,124,ink,serif,700,1056)
+ line(733,76,1124,ink,3)
+ let sub=kind==='recent'?'最近更新':kind==='cloud'?'近期关键词':'本期推荐'
+ txt(sub,76,796,34,red,sans)
+ txt(kind==='one'?'NO. '+x.id+'   /   '+x.duration:'已更新 '+items.length+' 期',1124,796,33,muted,sans,500,580,'right')
+ if(kind==='recent')items.slice(0,3).forEach((o,i)=>{
+ let y=931+i*169
+ txt(''+o.id,76,y,50,red,latin,700,100)
+ headline(title(o),221,y,900,54,2)
+ if(i<2)line(y+65)
+ })
+ else if(kind==='cloud')cloud()
+ else{headline(title(x),78,1094,1040,102,3)}
+ line(1378,76,1124,ink,3)
+ txt('要么清醒，要么睡着。',73,1513,64,ink,serif,700,685)
+ txt('长按识别二维码，听节目、读原文',77,1604,37,muted,sans,500,685)
+ txt('200.fi2r.top',74,1716,78,red,latin,700,650)
+ let k=Math.floor(340/qr.length),w=qr.length*k,l=1124-w,t=1424
+ g.fillStyle='white';g.fillRect(l,t,w,w)
+ g.fillStyle='#151311';qr.forEach((row,i)=>[...row].forEach((a,j)=>{if(a==='1')g.fillRect(l+j*k,t+i*k,k,k)}))
+ $('save').disabled=true;$('share').disabled=true
+ c.toBlob(blob=>{
+ if(n!==version)return
+ file=new File([blob],'200-'+(kind==='one'?x.id:kind)+'.png',{type:'image/png'})
+ let old=$('preview').src;$('preview').src=URL.createObjectURL(blob);if(old)URL.revokeObjectURL(old)
+ $('save').disabled=false;$('share').disabled=false;$('share').hidden=!navigator.canShare?.({files:[file]})
+ },'image/png')
+}
+function change(k){kind=k;document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===k));$('pick').hidden=k!=='one';draw()}
+async function sync(){
+ $('refresh').disabled=true;$('status').textContent='正在读取节目…'
+ let msg='使用内置节目列表'
+ try{let res=await fetch('/api/podcast?poster=1',{cache:'no-store'}),a=(await res.json()).items
+ if(a?.length>=items.length){items=a;msg='已读取 '+a.length+' 期 · 最新第 '+a[0].id+' 期'}}catch{}
+ let old=$('pick').value;$('pick').replaceChildren(...items.map(o=>new Option(o.title,o.id)));if(kind==='one'&&items.some(x=>x.id===+old))$('pick').value=old
+ $('status').textContent=msg;$('refresh').disabled=false;change(kind)
+}
+$('pick').onchange=draw;$('refresh').onclick=sync
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>change(b.dataset.type))
+$('save').onclick=()=>{let a=document.createElement('a');a.href=$('preview').src;a.download=file.name;a.click()}
+$('share').onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')$('hint').textContent='请长按海报保存到相册后分享。'}}
+fetch('/map/').then(r=>r.text()).then(html=>{
+ let raw=html.match(/<script id="dataset" type="application\/json">([\s\S]*?)<\/script>/)
+ for(let x of JSON.parse(raw[1]))words[x.id]=[x.short,...Object.keys(x.concepts),...x.words.slice(0,2)]
+ if(kind==='cloud')draw()
+}).catch(()=>{})
+Promise.allSettled([bird.decode(),document.fonts.ready]).then(()=>{change(kind);sync()})
+</script></body></html>
